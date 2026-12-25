@@ -9,6 +9,7 @@ A simple command-line (CLI) application in Python for managing a personal collec
 - View all saved records
 - Input validation for duration (hours and minutes)
 - Local JSON storage (no database required)
+- Export to xlsx
 
 ## Tech Stack
 
