@@ -1,6 +1,7 @@
 from entities import Duration, Film, TVseries
 from manager import FilmManager
 
+
 manager = FilmManager()
 def parse_duration() -> Duration | None:
     while True:
@@ -19,7 +20,7 @@ def parse_duration() -> Duration | None:
             print("ошибка в вводе времени!")
             continue
 while True:
-    print("\n\n[1] Создание записи\n[2] Удаление Записи\n[3] Показать все записи\n[0] Выход\n")
+    print("\n\n[1] Создание записи\n[2] Удаление Записи\n[3] Показать все записи\n[4] Создать xlsx файл\n[0] Выход\n")
     try:
         operation = int(input("Выберите операцию: "))
         match operation:
@@ -48,7 +49,7 @@ while True:
                         realese_year = int(input("Год выхода?: "))
                         break
                     except ValueError:
-                        print("\033[1;31mОшибка! Ввод года выхода фильма обязан быть в числовом формате ( Например 2000 )\033[0m")
+                        print("\033[1;31m\nОшибка! Ввод года выхода фильма обязан быть в числовом формате ( Например 2000 )\033[0m")
                 match film_or_tv_series:
                     case 1:
                         film = Film(
@@ -92,6 +93,9 @@ while True:
                 manager.delete(name)
             case 3:
                 manager.show_all()
+            case 4:
+                name_file = input("Введите название файла: ")
+                manager.create_xlsx(name_file)
             case _:
                 print("\033[1;31m\nОшибка! введено непредусмотренное значение\033[0m")
     except ValueError:
