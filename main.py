@@ -37,25 +37,27 @@ while True:
                             print("\033[1;31m\nОшибка! Введено непредусмотренное значение\033[0m")
                     except ValueError:
                         print("\033[1;31m\nОшибка! Введено непредусмотренное значение\033[0m")
-                name_film = input("Введите название: ").strip()
-                duration_film = parse_duration()
-                author_film = input("Введите Автора: ").strip()
+                name = input("Введите название: ").strip()
+                duration = parse_duration()
+                author = input("Введите Автора: ").strip()
                 rating = input("Ваша оценка? /10: ").strip()
-                rating_film = rating + "/10"
+                rating = rating + "/10"
+                description = input("Краткое описание фильма: ").strip()
                 while True:
                     try:
-                        year_film = int(input("Год выхода?: "))
+                        realese_year = int(input("Год выхода?: "))
                         break
                     except ValueError:
                         print("\033[1;31mОшибка! Ввод года выхода фильма обязан быть в числовом формате ( Например 2000 )\033[0m")
                 match film_or_tv_series:
                     case 1:
                         film = Film(
-                            name=name_film,
-                            duration=duration_film,
-                            author=author_film,
-                            rating=rating_film,
-                            year=year_film
+                            name=name,
+                            duration=duration,
+                            author=author,
+                            rating=rating,
+                            year=realese_year,
+                            description=description
                         )
                         manager.add_data(film.to_dict())
                         print("Запись успешна!")
@@ -73,12 +75,12 @@ while True:
                             except ValueError:
                                 print("\033[1;31m\nОшибка! Введено непредусмотренное значение\033[0m")
                         tvseries = TVseries(
-                            name=name_film,
-                            duration=duration_film, # временно длительность также вводится как у фильма, потом сделать обёртку для сериала
-                            author=author_film,
-                            rating=rating_film,
-                            year=year_film,
-                            #description=,
+                            name=name,
+                            duration=duration, # временно длительность также вводится как у фильма, потом сделать обёртку для сериала
+                            author=author,
+                            rating=rating,
+                            year=realese_year,
+                            description=description,
                             season=season,
                             series=series
                         )
@@ -86,8 +88,8 @@ while True:
                     case _:
                         print("\033[1;31m\nОшибка! введено непредусмотренное значение\033[0m")
             case 2:
-                name_film = input("Введите название фильма, который хотите удалить: ").strip()
-                manager.delete(name_film)
+                name = input("Введите название фильма, который хотите удалить: ").strip()
+                manager.delete(name)
             case 3:
                 manager.show_all()
             case _:

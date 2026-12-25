@@ -48,8 +48,8 @@ class Duration:
 
     def to_dict(self):
             return {
-                'hour': self.hour,
-                'minute': self.minute
+                "hour": self.hour,
+                "minute": self.minute
             }
 
 class Film:
@@ -70,7 +70,7 @@ class Film:
 
 
     def __str__(self):
-        return f'Название: {self.name}\nГод выхода: {self.year}\nОценка: {self.rating}\nДлительность: {self.duration}'
+        return f"Название: {self.name}\nГод выхода: {self.year}\nОценка: {self.rating}\nДлительность: {self.duration}"
     
     
     def set_data(self, name, duration = None, author = '-', rating = None, year = None, description = None):
@@ -84,17 +84,16 @@ class Film:
 
     def to_dict(self):
         return {
-            'type': 'Film',
-            'name': self.name,
-            'duration': self.duration.to_dict() if self.duration else None,
-            'author': self.author,
-            'rating': self.rating,
-            'year': self.year,
-            'description': self.description,
+            "type": "Film",
+            "name": self.name,
+            "duration": self.duration.to_dict() if self.duration else None,
+            "author": self.author,
+            "rating": self.rating,
+            "year": self.year,
+            "description": self.description,
         }
 
-    # def print_data(self):
-    #     print(' Название:',self.name,'\n','Год выхода: ', self.year,'\n','Оценка:     ',self.rating,'\nДлительность: ', self.duration, '\nОписание: ')
+
     
 
 class TVseries(Film):
@@ -106,11 +105,10 @@ class TVseries(Film):
         super().__init__(name, duration=duration, author=author, rating=rating, year=year, description=description)
         self.season = season    
         self.series = series
-        # self.print_data() # Отладка
 
 
     def __str__(self):
-        return f'Название: {self.name}\nГод выхода: {self.year}\nОценка: {self.rating}\nДлительность: {self.duration}\nСезонов: {self.season}'
+        return f"Название: {self.name}\nГод выхода: {self.year}\nОценка: {self.rating}\nДлительность: {self.duration}\nСезонов: {self.season}"
 
     
     def set_data(self, name, duration = None, author = '-', rating = None, year = None, description = None, season = None, series = None):
@@ -120,13 +118,13 @@ class TVseries(Film):
 
     def to_dict(self):
         return {
-            'type': 'TVseries',
-            'name': self.name,
-            'duration': self.duration.to_dict() if self.duration else None,
-            'author': self.author,
-            'rating': self.rating,
-            'year': self.year,
-            'description': self.description,
-            'season': self.season,
-            'series': self.series
+            "type": "TVseries",
+            "name": self.name,
+            "duration": self.duration.to_dict() if self.duration else None,
+            "author": self.author,
+            "rating": self.rating,
+            "year": self.year,
+            "description": self.description,
+            "season": self.season,
+            "series": self.series
         }
