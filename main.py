@@ -44,12 +44,8 @@ while True:
                 rating = input("Ваша оценка? /10: ").strip()
                 rating = rating + "/10"
                 description = input("Краткое описание фильма: ").strip()
-                while True:
-                    try:
-                        realese_year = int(input("Год выхода?: "))
-                        break
-                    except ValueError:
-                        print("\033[1;31m\nОшибка! Ввод года выхода фильма обязан быть в числовом формате ( Например 2000 )\033[0m")
+                year = input("Год выхода?: ").strip()
+
                 match film_or_tv_series:
                     case 1:
                         film = Film(
@@ -57,35 +53,24 @@ while True:
                             duration=duration,
                             author=author,
                             rating=rating,
-                            year=realese_year,
+                            year=year,
                             description=description
                         )
                         manager.add_data(film.to_dict())
-                        print("Запись успешна!")
                     case 2:
-                        while True:
-                            try:
-                                season = int(input("Сколько сезонов в сериале?: "))
-                                break
-                            except ValueError:
-                                print("\033[1;31m\nОшибка! Введено непредусмотренное значение\033[0m")
-                        while True:
-                            try:
-                                series = int(input("Сколько всего серий?: "))
-                                break
-                            except ValueError:
-                                print("\033[1;31m\nОшибка! Введено непредусмотренное значение\033[0m")
-                        tvseries = TVseries(
+                        season = input("Сколько сезонов в сериале?: ").strip()
+                        series = input("Сколько всего серий?: ").strip()
+                        tv_show = TVseries(
                             name=name,
                             duration=duration, # временно длительность также вводится как у фильма, потом сделать обёртку для сериала
                             author=author,
                             rating=rating,
-                            year=realese_year,
+                            year=year,
                             description=description,
                             season=season,
                             series=series
                         )
-                        manager.add_data(tvseries.to_dict())
+                        manager.add_data(tv_show.to_dict())
                     case _:
                         print("\033[1;31m\nОшибка! введено непредусмотренное значение\033[0m")
             case 2:
@@ -99,4 +84,4 @@ while True:
             case _:
                 print("\033[1;31m\nОшибка! введено непредусмотренное значение\033[0m")
     except ValueError:
-        print("\033[1;31m\nОшибка! Используйте цифры (0,1,2,3)\033[0m")
+        print("\033[1;31m\nОшибка! Используйте цифры (0,1,2,3,4)\033[0m")

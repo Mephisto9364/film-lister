@@ -57,11 +57,11 @@ class Film:
     duration: Duration 
     author: str
     rating: str
-    year: int
+    year: str
     description: str
 
 
-    def __init__(self, name, duration = None, author = '-', rating = "", year = None, description = ""):
+    def __init__(self, name, duration = None, author = '-', rating = "-", year = "-", description = "-"):
         self.set_data(name, duration, author, rating, year, description)
         # self.print_data() # Отладка
 
@@ -73,7 +73,7 @@ class Film:
         return f"Название: {self.name}\nГод выхода: {self.year}\nОценка: {self.rating}\nДлительность: {self.duration}"
     
     
-    def set_data(self, name, duration = None, author = '-', rating = None, year = None, description = None):
+    def set_data(self, name, duration = None, author = '-', rating = "-", year = "-", description = "-"):
         self.name = name
         self.duration = duration
         self.author = author
@@ -101,7 +101,7 @@ class TVseries(Film):
     series: int
     mid_duration: Duration #Реализовать потом подсчет средней длительности серии
 
-    def __init__(self, name, duration = None, author = '-', rating = "", year = None, description = "", season = None, series = None):
+    def __init__(self, name, duration = None, author = '-', rating = "-", year = "-", description = "-", season = "-", series = "-"):
         super().__init__(name, duration=duration, author=author, rating=rating, year=year, description=description)
         self.season = season    
         self.series = series
@@ -111,7 +111,7 @@ class TVseries(Film):
         return f"Название: {self.name}\nГод выхода: {self.year}\nОценка: {self.rating}\nДлительность: {self.duration}\nСезонов: {self.season}"
 
     
-    def set_data(self, name, duration = None, author = '-', rating = "", year = None, description = "", season = None, series = None):
+    def set_data(self, name, duration = None, author = '-', rating = "-", year = "-", description = "-", season = "-", series = "-"):
         super(TVseries, self).set_data(name, duration, author, rating, year, description)
         self.season = season    
         self.series = series
