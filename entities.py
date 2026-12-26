@@ -61,7 +61,7 @@ class Film:
     description: str
 
 
-    def __init__(self, name, duration = None, author = '-', rating = None, year = None, description = None):
+    def __init__(self, name, duration = None, author = '-', rating = "", year = None, description = ""):
         self.set_data(name, duration, author, rating, year, description)
         # self.print_data() # Отладка
 
@@ -101,7 +101,7 @@ class TVseries(Film):
     series: int
     mid_duration: Duration #Реализовать потом подсчет средней длительности серии
 
-    def __init__(self, name, duration = None, author = '-', rating = None, year = None, description = None, season = None, series = None):
+    def __init__(self, name, duration = None, author = '-', rating = "", year = None, description = "", season = None, series = None):
         super().__init__(name, duration=duration, author=author, rating=rating, year=year, description=description)
         self.season = season    
         self.series = series
@@ -111,7 +111,7 @@ class TVseries(Film):
         return f"Название: {self.name}\nГод выхода: {self.year}\nОценка: {self.rating}\nДлительность: {self.duration}\nСезонов: {self.season}"
 
     
-    def set_data(self, name, duration = None, author = '-', rating = None, year = None, description = None, season = None, series = None):
+    def set_data(self, name, duration = None, author = '-', rating = "", year = None, description = "", season = None, series = None):
         super(TVseries, self).set_data(name, duration, author, rating, year, description)
         self.season = season    
         self.series = series

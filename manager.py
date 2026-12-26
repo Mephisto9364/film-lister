@@ -88,6 +88,7 @@ class FilmManager:
 
 
     def create_xlsx(self, name_file: str):
+        # ПЛАН: Потом сделать проверку на наличие файла с такимже названием в директории, чтобы не было проблем с перезаписью xlsx
         work_book = openpyxl.Workbook()
 
         sheet1 = work_book.active
@@ -107,7 +108,7 @@ class FilmManager:
         widths_films = {
             "Название": 50,
             "Длительность": 15,
-            "Оценка": 15,
+            "Оценка": 40,
             "Год выхода": 15,
             "Описание": 150,
         }
@@ -135,7 +136,7 @@ class FilmManager:
         widths_films = {
             "Название": 50,
             "Длительность": 15,
-            "Оценка": 15,
+            "Оценка": 40,
             "Год выхода": 15,
             "Описание": 150,
         }
@@ -148,19 +149,50 @@ class FilmManager:
             print("Ошибка! Данные для записи отсутствуют")
             return None
         for film in json_data:
+
             dur = film.get("duration")
+            desc = film.get("description")
+            rating = film.get("rating")
+            if desc is None:
+                desc = ""
+            if rating is None:
+                rating = ""
             if dur is None:
                 dur_valid = "-- : --"
             else:
                 h = dur.get("hour")
                 m = dur.get("minute")
                 dur_valid = f"{h}:{m:02d}"
+                
             if film["type"] == "Film":
-                sheet1.append([film.get("name"), dur_valid, film.get("author"), film.get("rating"), film.get("year"), film.get("description")])
+                sheet1.append([film.get("name"), dur_valid, film.get("author"), rating, film.get("year"), desc])
+
+                if len(rating) > 50 or len(desc) > 200:
+                    sheet1.row_dimensions[sheet1.max_row].height = 90
+                elif len(rating) > 20 or len(desc) > 90:
+                    sheet1.row_dimensions[sheet1.max_row].height = 60
+                sheet1[f"A{sheet1.max_row}"].alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
+                sheet1[f"B{sheet1.max_row}"].alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
+                sheet1[f"D{sheet1.max_row}"].alignment = Alignment(wrap_text=True, vertical="top")
+                sheet2[f"E{sheet1.max_row}"].alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
+                sheet1[f"F{sheet1.max_row}"].alignment = Alignment(wrap_text=True, vertical="top")
+                    
 
             else:
-                sheet2.append([film.get("name"), dur_valid, film.get("author"), film.get("rating"), film.get("year"), film.get("season"), film.get("series"),film.get("description")])
+                sheet2.append([film.get("name"), dur_valid, film.get("author"), rating, film.get("year"), film.get("season"), film.get("series"), desc])
 
+                if len(rating) > 50 or len(desc) > 200:
+                    sheet2.row_dimensions[sheet2.max_row].height = 90
+                elif len(rating) > 20 or len(desc) > 90:
+                    sheet2.row_dimensions[sheet2.max_row].height = 60
+                sheet2[f"A{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
+                sheet2[f"B{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
+                sheet2[f"D{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="top")
+                sheet2[f"E{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
+                sheet2[f"F{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
+                sheet2[f"G{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
+                sheet1[f"H{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="top")
+            
 
 
 
