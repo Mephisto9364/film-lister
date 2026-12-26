@@ -2,7 +2,7 @@ from entities import Duration, Film, TVseries
 from manager import FilmManager
 
 
-manager = FilmManager()
+
 def parse_duration() -> Duration | None:
     while True:
         text = input("Введите длительность (в формате ЧЧ:ММ т.е. 1:30): ").strip()
@@ -19,6 +19,9 @@ def parse_duration() -> Duration | None:
         except ValueError:
             print("ошибка в вводе времени!")
             continue
+
+manager = FilmManager()
+
 while True:
     print("\n\n[1] Создание записи\n[2] Удаление Записи\n[3] Показать все записи\n[4] Создать xlsx файл\n[0] Выход\n")
     try:
