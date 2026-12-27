@@ -1,4 +1,5 @@
 import json
+import os
 import openpyxl
 from openpyxl import Workbook
 from openpyxl import load_workbook
@@ -15,11 +16,16 @@ def setup_sheet(sheet, headers: list, widths: dict):
         if w:
             sheet.column_dimensions[col_letter].width = w
 
-
+def ask_yn(text: str) -> bool:
+    while True:
+        answer = input(text).strip().lower()
+        if answer == 'y':
+            return True
+        elif answer == 'n':
+            return False
+        print("Please enter 'y' or 'n'.")
 
 class FilmManager:
-
-
     def __init__(self, filename="library.json"):
         self.filename = filename
         
@@ -41,11 +47,11 @@ class FilmManager:
         print("Файл успешно записан")
 
 
-    def _is_duplicate(self, names) -> bool:
+    def exists(self, name) -> bool:
         films = self._load()
 
         for film in films:
-            if film["name"] == names:
+            if film["name"] == name:
                 return True
             
         return False
@@ -54,7 +60,7 @@ class FilmManager:
     def add_data(self, data: dict): #Добавление в конец файла
         films = self._load()
 
-        if self._is_duplicate(data["name"]):
+        if self.exists(data["name"]):
             print("Ошибка, фильм с таким названием уже есть!")
             return
         
@@ -62,6 +68,24 @@ class FilmManager:
         self._save(films)
         print("Сохранение выполнено")
 
+    def update(self, name: str, new_data): #ДОДЕЛАТЬ!!!
+        data = self._load()
+        idx_old_name = None
+        if new_data["name"] != name and self.exists(new_data["name"]):
+            print("Ошибка! Такое имя уже существует")
+            return False
+        
+        for i in range(len(data)):
+            if data[i]["name"] == name:
+                idx_old_name = i
+                data[idx_old_name] = new_data
+                break
+            return False
+        if idx_old_name is None:
+            print("Ошибка! Индекс записи не найден")
+        self._save(data)
+        print("Запись обновлена")
+        return True
 
     def delete(self, name: str):
         films = self._load()
@@ -79,16 +103,22 @@ class FilmManager:
             print("Фильма с таким названием нет.")
 
 
-
     def show_all(self):
         films = self._load()
 
         print(json.dumps(films, indent=4, ensure_ascii=False))
 
 
-
     def create_xlsx(self, name_file: str):
         # ПЛАН: Потом сделать проверку на наличие файла с такимже названием в директории, чтобы не было проблем с перезаписью xlsx
+        name_file = name_file.strip()
+        if not name_file:
+            name_file = "NoName"
+        if os.path.exists(name_file) or os.path.exists(name_file.strip() + ".xlsx"):
+            update = ask_yn("Файл с таким названием уже существует! Хотите его перезаписать? (y/n): ")
+            if not update:
+                print("Создание файла отменено.")
+                return
         work_book = openpyxl.Workbook()
 
         sheet1 = work_book.active
@@ -97,6 +127,7 @@ class FilmManager:
 
         
         #Создание шапки таблицы
+
         headers_films = [
             "Название",
             "Длительность",
