@@ -68,7 +68,7 @@ class FilmManager:
         self._save(films)
         print("Сохранение выполнено")
 
-    def update(self, name: str, new_data): #ДОДЕЛАТЬ!!!
+    def update(self, name: str, new_data): # Обновление записи по названию на месте
         data = self._load()
         idx_old_name = None
         if new_data["name"] != name and self.exists(new_data["name"]):
@@ -110,7 +110,6 @@ class FilmManager:
 
 
     def create_xlsx(self, name_file: str):
-        # ПЛАН: Потом сделать проверку на наличие файла с такимже названием в директории, чтобы не было проблем с перезаписью xlsx
         name_file = name_file.strip()
         if not name_file:
             name_file = "NoName"
@@ -222,7 +221,7 @@ class FilmManager:
                 sheet2[f"E{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
                 sheet2[f"F{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
                 sheet2[f"G{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="center", horizontal="center")
-                sheet1[f"H{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="top")
+                sheet2[f"H{sheet2.max_row}"].alignment = Alignment(wrap_text=True, vertical="top")
             
 
 

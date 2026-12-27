@@ -66,7 +66,12 @@ def parse_duration() -> Duration | None:
         text = input("Введите длительность (в формате ЧЧ:ММ т.е. 1:30): ").strip()
         if text == "":
             return None
-        parts = text.split(":")
+        if ":" in text:
+            parts = text.split(":")
+        elif " " in text:
+            parts = text.split(" ")
+        elif "-" in text:
+            parts = text.split("-")
         if len(parts) != 2:
             print("ошибка в вводе времени!")
             continue
